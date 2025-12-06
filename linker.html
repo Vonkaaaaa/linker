@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Лінкер - Ліцей 157</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 25%, #388e3c 50%, #43a047 75%, #4caf50 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(76, 175, 80, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(129, 199, 132, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 20%, rgba(165, 214, 167, 0.1) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: 0;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 15% 30%, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                radial-gradient(circle at 85% 70%, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 200px 200px, 300px 300px, 250px 250px;
+            pointer-events: none;
+            z-index: 0;
+            animation: float 30s ease-in-out infinite reverse;
+        }
+
+        body > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .container {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2), 0 0 100px rgba(76, 175, 80, 0.1);
+            max-width: 550px;
+            width: 100%;
+            padding: 40px;
+            animation: slideIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            max-height: 90vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .container::-webkit-scrollbar-thumb {
+            background: #4caf50;
+            border-radius: 10px;
+        }
+
+        .container::-webkit-scrollbar-thumb:hover {
+            background: #2e7d32;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+            background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 50%, #1b5e20 100%);
+            padding: 25px;
+            border-radius: 16px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(46, 125, 50, 0.4);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+            animation: float 3s ease-in-out infinite;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+
+        .linker-screen {
+            text-align: center;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .linker-screen .emoji {
+            font-size: 100px;
+            margin-bottom: 25px;
+            display: inline-block;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .linker-screen p {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .linker-screen p:first-of-type {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        @keyframes wave {
+            0%, 100% {
+                transform: translateY(0px) translateX(0px);
+            }
+            50% {
+                transform: translateY(-20px) translateX(10px);
+            }
+        }
+
+        @keyframes rotateSlow {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .bg-circle {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .circle-1 {
+            width: 300px;
+            height: 300px;
+            top: -100px;
+            right: -100px;
+            background: radial-gradient(circle, rgba(129, 199, 132, 0.4) 0%, rgba(102, 187, 106, 0.2) 40%, transparent 70%);
+            animation: float 15s ease-in-out infinite;
+            filter: blur(40px);
+        }
+
+        .circle-2 {
+            width: 200px;
+            height: 200px;
+            bottom: -50px;
+            left: -50px;
+            background: radial-gradient(circle, rgba(76, 175, 80, 0.35) 0%, rgba(56, 142, 60, 0.2) 40%, transparent 70%);
+            animation: float 20s ease-in-out infinite reverse;
+            filter: blur(35px);
+        }
+
+        .circle-3 {
+            width: 150px;
+            height: 150px;
+            top: 50%;
+            right: 10%;
+            background: radial-gradient(circle, rgba(165, 214, 167, 0.3) 0%, rgba(76, 175, 80, 0.15) 40%, transparent 70%);
+            animation: float 18s ease-in-out infinite;
+            filter: blur(30px);
+        }
+
+        .wave-line {
+            position: fixed;
+            width: 200%;
+            height: 100px;
+            bottom: 0;
+            left: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,50 Q300,0 600,50 T1200,50 L1200,120 L0,120 Z" fill="rgba(76, 175, 80, 0.25)"/></svg>');
+            background-size: 600px 120px;
+            animation: wave 10s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .wave-line-2 {
+            position: fixed;
+            width: 200%;
+            height: 80px;
+            bottom: 20px;
+            left: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,60 Q300,20 600,60 T1200,60 L1200,120 L0,120 Z" fill="rgba(56, 142, 60, 0.2)"/></svg>');
+            background-size: 600px 120px;
+            animation: wave 15s linear infinite reverse;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .geometric-shape {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.5;
+        }
+
+        .shape-1 {
+            width: 100px;
+            height: 100px;
+            top: 20%;
+            left: 10%;
+            background: linear-gradient(45deg, transparent 48%, rgba(165, 214, 167, 0.5) 49%, rgba(165, 214, 167, 0.5) 51%, transparent 52%);
+            animation: rotateSlow 20s linear infinite;
+        }
+
+        .shape-2 {
+            width: 80px;
+            height: 80px;
+            bottom: 20%;
+            right: 15%;
+            border: 3px solid rgba(129, 199, 132, 0.4);
+            border-radius: 20px;
+            animation: rotateSlow 25s linear infinite reverse;
+        }
+
+        .shape-3 {
+            width: 60px;
+            height: 60px;
+            top: 60%;
+            left: 5%;
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.5) 0%, transparent 50%);
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+            animation: float 12s ease-in-out infinite;
+        }
+
+        .shape-4 {
+            width: 70px;
+            height: 70px;
+            top: 30%;
+            right: 5%;
+            border: 3px solid rgba(165, 214, 167, 0.5);
+            border-radius: 50%;
+            animation: rotateSlow 15s linear infinite;
+        }
+
+        .shape-5 {
+            width: 90px;
+            height: 90px;
+            bottom: 30%;
+            right: 5%;
+            background: linear-gradient(135deg, rgba(129, 199, 132, 0.3) 0%, transparent 50%);
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            animation: float 14s ease-in-out infinite;
+        }
+
+        .shape-6 {
+            width: 50px;
+            height: 50px;
+            top: 40%;
+            left: 50%;
+            background: linear-gradient(45deg, rgba(76, 175, 80, 0.4) 0%, transparent 50%);
+            animation: rotateSlow 18s linear infinite reverse;
+        }
+
+        .shape-7 {
+            width: 80px;
+            height: 80px;
+            bottom: 10%;
+            left: 20%;
+            border: 2px solid rgba(165, 214, 167, 0.4);
+            border-radius: 10px;
+            animation: float 16s ease-in-out infinite;
+        }
+
+        .shape-8 {
+            width: 65px;
+            height: 65px;
+            top: 15%;
+            left: 40%;
+            background: linear-gradient(135deg, rgba(129, 199, 132, 0.4) 0%, transparent 50%);
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+            animation: float 13s ease-in-out infinite reverse;
+        }
+
+        .shape-9 {
+            width: 55px;
+            height: 55px;
+            bottom: 40%;
+            right: 25%;
+            border: 2px dashed rgba(76, 175, 80, 0.5);
+            border-radius: 50%;
+            animation: rotateSlow 22s linear infinite;
+        }
+
+        .shape-10 {
+            width: 75px;
+            height: 75px;
+            top: 70%;
+            right: 30%;
+            background: linear-gradient(45deg, rgba(165, 214, 167, 0.3) 0%, transparent 50%);
+            animation: float 17s ease-in-out infinite;
+        }
+
+        .links-grid {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .link-card {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            border: none;
+            border-radius: 25px;
+            width: 90px;
+            height: 90px;
+            padding: 0;
+            text-decoration: none;
+            color: #1b5e20;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .link-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s ease;
+            z-index: 1;
+        }
+
+        .link-card:hover::before {
+            left: 100%;
+        }
+
+        .link-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(46, 125, 50, 0.25);
+            background: linear-gradient(135deg, #e0e0e0 0%, #d0d0d0 100%);
+        }
+
+        .link-card-icon {
+            font-size: 42px;
+            position: relative;
+            z-index: 2;
+            margin-bottom: 0;
+            color: #555;
+            transition: color 0.3s ease;
+        }
+
+        .link-card:hover .link-card-icon {
+            color: #2e7d32;
+        }
+
+        .link-card-title {
+            font-weight: 500;
+            font-size: 10px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            line-height: 1.1;
+            color: #666;
+            display: none;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button {
+            padding: 16px 32px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+            color: white;
+            box-shadow: 0 10px 25px rgba(46, 125, 50, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.15) 50%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(46, 125, 50, 0.5);
+        }
+
+        .btn-primary:active:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 18px;
+                border-radius: 16px;
+                max-width: 100%;
+                max-height: 95vh;
+            }
+
+            .header {
+                padding: 15px;
+                margin-bottom: 15px;
+                border-radius: 12px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+                margin-bottom: 4px;
+            }
+
+            .header p {
+                font-size: 11px;
+            }
+
+            .linker-screen .emoji {
+                font-size: 60px;
+                margin-bottom: 15px;
+            }
+
+            .linker-screen p {
+                font-size: 13px;
+                margin-bottom: 12px;
+                line-height: 1.4;
+            }
+
+            .linker-screen p:first-of-type {
+                font-size: 15px;
+                font-weight: 600;
+                margin-bottom: 10px;
+            }
+
+            .links-grid {
+                gap: 15px;
+                margin-top: 18px;
+                margin-bottom: 15px;
+            }
+
+            .link-card {
+                width: 75px;
+                height: 75px;
+                border-radius: 18px;
+            }
+
+            .link-card-icon {
+                font-size: 34px;
+            }
+
+            button {
+                padding: 11px 20px;
+                font-size: 12px;
+                width: 100%;
+            }
+
+            .buttons {
+                gap: 8px;
+                margin-top: 15px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .container {
+                padding: 15px;
+            }
+
+            .header {
+                padding: 15px;
+                margin-bottom: 15px;
+            }
+
+            .header h1 {
+                font-size: 20px;
+            }
+
+            .linker-screen .emoji {
+                font-size: 60px;
+                margin-bottom: 15px;
+            }
+
+            .linker-screen p {
+                font-size: 13px;
+                margin-bottom: 12px;
+            }
+
+            .links-grid {
+                gap: 15px;
+                margin-top: 20px;
+            }
+
+            .link-card {
+                width: 70px;
+                height: 70px;
+                border-radius: 18px;
+            }
+
+            .link-card-icon {
+                font-size: 32px;
+            }
+
+            button {
+                padding: 10px 20px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Декоративные элементы фона -->
+    <div class="bg-circle circle-1"></div>
+    <div class="bg-circle circle-2"></div>
+    <div class="bg-circle circle-3"></div>
+    <div class="wave-line"></div>
+    <div class="wave-line-2"></div>
+    <div class="geometric-shape shape-1"></div>
+    <div class="geometric-shape shape-2"></div>
+    <div class="geometric-shape shape-3"></div>
+    <div class="geometric-shape shape-4"></div>
+    <div class="geometric-shape shape-5"></div>
+    <div class="geometric-shape shape-6"></div>
+    <div class="geometric-shape shape-7"></div>
+    <div class="geometric-shape shape-8"></div>
+    <div class="geometric-shape shape-9"></div>
+    <div class="geometric-shape shape-10"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Ліцей 157</h1>
+            <p>Харків</p>
+        </div>
+
+        <div class="linker-screen">
+            <div class="emoji">🔗</div>
+            <p>Ласкаво просимо на сайт Ліцею 157!</p>
+            <p>Тут ви знайдете всі наші ресурси та соціальні мережі. Виберіть, куди ви хочете перейти, або спробуйте нашу вікторину до Дня комп'ютера!</p>
+
+            <div class="links-grid">
+                <a href="https://vonkaaaaa.github.io/FakeDragon/" target="_blank" class="link-card" title="Фейкодаркончик">
+                    <i class="fas fa-globe link-card-icon"></i>
+                </a>
+                <a href="https://t.me/Kharkiv_lyceum157" target="_blank" class="link-card" title="Telegram">
+                    <i class="fab fa-telegram link-card-icon"></i>
+                </a>
+                <a href="https://www.tiktok.com/@kharkiv_liceum157?_t=ZM-90fwaR6tGhP&_r=1" target="_blank" class="link-card" title="TikTok">
+                    <i class="fab fa-tiktok link-card-icon"></i>
+                </a>
+                <a href="https://www.instagram.com/kharkiv_liceum157?igsh=MXgzM2ZzM205OTloaQ==" target="_blank" class="link-card" title="Instagram">
+                    <i class="fab fa-instagram link-card-icon"></i>
+                </a>
+            </div>
+
+            <div class="buttons">
+                <button class="btn-primary" onclick="goToQuiz()"><i class="fas fa-shield-alt"></i> Вікторина</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Telegram Web App
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+
+        function goToQuiz() {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
